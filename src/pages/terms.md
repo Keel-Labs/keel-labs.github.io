@@ -1,21 +1,23 @@
 ---
 layout: ../layouts/LegalLayout.astro
 title: "Terms of Service — Keel"
-description: "Terms of service for the Keel desktop application."
+description: "Terms of service for the Keel desktop app, the Keel iOS app, and the optional Keel Cloud service."
 ---
 
 # Terms of Service
 
-**Last Updated:** April 2026  
-**Effective:** April 2026
+**Last Updated:** May 2026  
+**Effective:** May 2026
 
 ## 1. Agreement to Terms
 
-By downloading, installing, or using Keel ("**Software**"), you agree to be bound by these Terms of Service ("**Terms**"). If you do not agree to these Terms, do not use Keel.
+By downloading, installing, or using Keel ("**Software**"), or by signing in to the optional Keel Cloud service ("**Service**"), you agree to be bound by these Terms of Service ("**Terms**"). If you do not agree to these Terms, do not use Keel.
 
 These Terms apply to:
 - The Keel desktop application (macOS, Windows)
-- Any associated services or documentation
+- The Keel iOS application
+- The optional Keel Cloud service (`api.keel-labs.org`)
+- Any associated documentation
 
 ---
 
@@ -46,7 +48,7 @@ You may not:
 
 ### Your Data
 - **You own your data.** All notes, captures, tasks, and documents you create are yours.
-- **You are responsible** for backing up your workspace. Keel does not automatically cloud-backup your data.
+- **You are responsible** for backing up your workspace. Keel Cloud does not back up your workspace files — it only forwards captures from your phone to your Mac. Your workspace folder is yours to back up however you prefer.
 - **You manage your API keys.** If you store API keys in Keel, keep them confidential and rotate them if compromised.
 
 ### Accurate Information
@@ -75,6 +77,44 @@ When you provide your API keys to Keel:
 - You authorize Keel to use those keys to make requests on your behalf
 - You remain financially responsible for any charges incurred
 - You agree to the terms of the API provider
+
+---
+
+## 4.5. Keel Cloud (Optional Service)
+
+The Keel desktop app works without any account. Keel Cloud is a separate, optional service you can sign in to from the desktop and iOS apps. It exists to forward captures from your iPhone to your Mac and to deliver reminder push notifications to your phone.
+
+### Account
+- A Keel Cloud account is created when you first sign in with a magic-link to your email.
+- One account per email. You may not share accounts.
+- You must be at least 13 years old to sign up.
+
+### What we store, briefly
+For the full breakdown, see the [Privacy Policy](/privacy). In short:
+- Captures from your phone sit in our buffer for up to **24 hours after your Mac claims them**, then are deleted.
+- Reminders sit in our database until they fire, plus a short retention window after.
+- Push notification tokens stay until you sign out, uninstall, or delete your account.
+- Chat history, workspace files, and notes **never** transit Keel Cloud.
+
+### Fair use
+Keel Cloud is free at launch. To keep the service available to everyone, we enforce reasonable per-user rate limits (e.g., 60 captures per minute, 5 magic-link requests per minute per IP). Sustained abuse may result in temporary rate limiting or account suspension. We will publish concrete limits before introducing any paid tier.
+
+### Account deletion
+You can delete your Keel Cloud account at any time and have all server-side data removed:
+- **iOS:** Settings → Delete Account
+- **Desktop:** Settings → Keel Cloud → Delete Account
+- **Web fallback:** instructions at [keel-labs.org/account/delete](/account/delete)
+
+In-app deletion is immediate. Email-based deletion (if you've uninstalled both apps) is processed within 7 days.
+
+### Suspension or discontinuation by us
+We may suspend or terminate your Keel Cloud account if you:
+- Materially violate these Terms or the Acceptable Use Policy
+- Use Keel Cloud to abuse, harass, or harm others
+- Attempt to enumerate or access other users' data
+- Attempt to circumvent rate limits or technical protections
+
+If we discontinue Keel Cloud as a service, we will give reasonable advance notice (at least 30 days where feasible) and continue to honor account-deletion requests during the wind-down period. Your desktop app and your local workspace files are unaffected by any change to Keel Cloud — they continue to work without it.
 
 ---
 
@@ -126,6 +166,7 @@ You agree **not** to:
 - **Impersonate:** Pretend to be someone else or misrepresent your affiliation
 - **Exploit security:** Attempt to gain unauthorized access, probe for vulnerabilities, or bypass authentication
 - **Circumvent restrictions:** Use VPNs, proxies, or other means to evade restrictions or terms
+- **Abuse Keel Cloud:** Send automated traffic to Keel Cloud beyond ordinary personal use, attempt to enumerate other accounts, attempt to circumvent rate limits, or use Keel Cloud as a relay for content unrelated to your own personal Keel workflow
 
 ---
 
@@ -146,9 +187,9 @@ See [`LICENSE`](./LICENSE) for the full MIT License text.
 See our [Privacy Policy](/privacy) for details on how we handle your data.
 
 **Key points:**
-- Your data stays on your machine by default
-- We do not operate a server or collect telemetry
-- When you use third-party services, their privacy policies apply
+- The Keel desktop app stores your data on your machine. It does not include analytics, ad SDKs, or telemetry.
+- The Keel Cloud service, when you opt in, briefly holds captures, reminders, and your push notification token to forward them between your phone and your Mac. Chat history, workspace files, and notes never transit Keel Cloud.
+- When you use third-party services (AI providers, Google), their privacy policies apply.
 
 ---
 
@@ -194,15 +235,16 @@ You agree to defend, indemnify, and hold harmless Keel's creator, maintainers, a
 ## 13. Termination
 
 ### Termination by You
-You may stop using Keel at any time. Simply uninstall the app and delete your workspace files if desired.
+You may stop using Keel at any time. Uninstall the app and delete your workspace files if desired. If you signed in to Keel Cloud, you can also delete your Cloud account (see Section 4.5 for the paths).
 
 ### Termination by Us
-We reserve the right to discontinue Keel or revoke your license if:
+We reserve the right to suspend your Keel Cloud account or revoke your license to use Keel if:
 - You violate these Terms
 - You engage in illegal or harmful activity
+- You abuse Keel Cloud in a way that materially affects other users
 - We discontinue development (unlikely, but possible)
 
-If Keel is discontinued, you retain ownership of your data and can export or use it elsewhere.
+If Keel Cloud is discontinued, your desktop app and local workspace files continue to work — Cloud is a separable optional service. If the desktop app itself is discontinued, you retain ownership of your data (it's plain markdown in a folder you control) and can use it with any other tool.
 
 ---
 
@@ -249,7 +291,9 @@ Questions about these Terms? Reach out:
 | **License** | MIT — free to use, modify, redistribute |
 | **Warranty** | None. Provided "as-is" |
 | **Liability** | Limited. We're not liable for data loss or damages |
-| **Your Data** | You own it. We don't store it on our servers |
+| **Your Data (desktop)** | You own it. Stays on your machine. |
+| **Your Data (Keel Cloud)** | You own it. Captures, reminders, and push tokens transit our server briefly; chat history and workspace files never do. See [Privacy Policy](/privacy) for retention windows. |
+| **Cloud account deletion** | Available in-app or via [keel-labs.org/account/delete](/account/delete). |
 | **Beta** | Features may change. Bugs may exist |
 | **Third Parties** | You agree to their terms when you use their APIs |
 | **Support** | Community-driven via GitHub and Fider |
