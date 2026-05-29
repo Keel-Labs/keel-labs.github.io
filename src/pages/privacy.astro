@@ -1,0 +1,263 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+---
+
+<LegalLayout
+  title="Privacy Policy — Keel"
+  description="How Keel handles your data across the desktop app and Keel Cloud. No telemetry, no ads, no third-party tracking."
+>
+  <h1>Privacy Policy</h1>
+  <p><strong>Effective date:</strong> 2026-05-27 · <strong>Last updated:</strong> 2026-05-27</p>
+
+  <h2>Overview</h2>
+  <p>
+    Keel is two things: a desktop app that runs on your computer, and an optional
+    cloud service ("Keel Cloud") that lets you capture thoughts from your phone and
+    receive them on your Mac. This page covers both.
+  </p>
+  <p>
+    The desktop app is local-first. The files you create live on your machine. Keel
+    does not include analytics, tracking, ads, or telemetry in the desktop app.
+  </p>
+  <p>
+    Keel Cloud, when you choose to use it, runs a small server that holds a short
+    buffer of your captures until your Mac picks them up. We have tried to keep the
+    surface as narrow as possible. This page tells you exactly what hits the server,
+    where it lives, and when it goes away.
+  </p>
+
+  <h2>What we collect</h2>
+
+  <h3>Desktop app (Local mode)</h3>
+  <p>
+    Nothing reaches a Keel-operated server. Your chat sessions, captures, notes, and
+    settings are stored locally on your machine. If you have configured AI provider
+    API keys (Claude, OpenAI, OpenRouter, etc.), your messages go to whichever
+    provider you picked — see their privacy policies, linked below.
+  </p>
+
+  <h3>Keel Cloud (optional)</h3>
+  <p>If you sign in to Keel Cloud, the following information reaches our servers:</p>
+  <ul>
+    <li>
+      <strong>Email address.</strong> Used for account authentication via magic-link
+      sign-in. Stored by our authentication provider (Supabase Auth). We do not use
+      it for marketing.
+    </li>
+    <li>
+      <strong>Captured text.</strong> When you send a capture from your iPhone, the
+      text body of that capture is stored in our Postgres database (hosted on Fly.io)
+      until your Mac connects and drains it. See "Retention" below for timing.
+    </li>
+    <li>
+      <strong>Device ID.</strong> A random hexadecimal identifier generated on first
+      install. It is attached to capture rows so we know which Mac to route a capture
+      to. It is not linked to any hardware identifier on your phone or Mac, and it is
+      not shared with third parties.
+    </li>
+    <li>
+      <strong>Push notification token (if enabled).</strong> If you opt in to push
+      notifications, Apple issues a per-install token that we store so we can deliver
+      reminders to your phone. You can revoke this at any time in iOS Settings.
+    </li>
+    <li>
+      <strong>Minimal server logs.</strong> Our server records request timing and
+      error events so we can keep the service running. Logs include IP address (to
+      enforce rate limits and detect abuse) and are rotated on a short cycle.
+    </li>
+  </ul>
+
+  <h2>What we don't collect</h2>
+  <ul>
+    <li><strong>No analytics or telemetry from the desktop app.</strong> There is no SDK that phones home.</li>
+    <li><strong>No advertising identifiers.</strong> No IDFA, no Google Analytics, no Facebook Pixel, no Mixpanel.</li>
+    <li><strong>No location data.</strong></li>
+    <li><strong>No contacts, photos, microphone, or camera data.</strong></li>
+    <li><strong>No browsing history.</strong></li>
+    <li><strong>We do not sell your data.</strong> We do not share it with advertisers or data brokers. We do not use your captures to train AI models.</li>
+  </ul>
+
+  <h2>Where data lives</h2>
+  <h3>Desktop app</h3>
+  <p>
+    Your workspace folder (typically <code>~/Keel</code>) holds your captures, notes, and
+    chat database. Settings live at:
+  </p>
+  <ul>
+    <li><strong>macOS:</strong> <code>~/Library/Application Support/Keel/settings.json</code></li>
+    <li><strong>Windows:</strong> <code>%APPDATA%/Keel/settings.json</code></li>
+    <li><strong>Linux:</strong> <code>$XDG_CONFIG_HOME/keel/settings.json</code></li>
+  </ul>
+  <p>
+    API keys you configure (Claude, OpenAI, etc.) are stored in your settings file in
+    plaintext. They are never sent to Keel.
+  </p>
+
+  <h3>Keel Cloud</h3>
+  <ul>
+    <li><strong>Authentication:</strong> Supabase Auth (United States).</li>
+    <li><strong>Capture buffer:</strong> Postgres database hosted on Fly.io, region <code>iad</code> (Ashburn, Virginia, United States).</li>
+    <li><strong>Email delivery (magic links):</strong> Resend.</li>
+  </ul>
+  <p>
+    All data in transit between your devices and our servers uses HTTPS/TLS. Postgres
+    is encrypted at rest by the host provider.
+  </p>
+
+  <h2>Retention</h2>
+  <ul>
+    <li>
+      <strong>Captured text on the server</strong> is automatically deleted within
+      <strong>24 hours</strong> after your Mac claims it. A background job sweeps
+      claimed captures on a short interval; unclaimed captures expire on the same
+      24-hour ceiling.
+    </li>
+    <li>
+      <strong>Account record (email + device ID):</strong> retained until you delete
+      your account. See "Your rights" below.
+    </li>
+    <li>
+      <strong>Server logs:</strong> rotated within 30 days.
+    </li>
+    <li>
+      <strong>Local files:</strong> retained on your device until you delete them.
+      We have no way to reach them.
+    </li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>Whether or not you're in a jurisdiction with a specific privacy law, you have these rights with Keel:</p>
+  <ul>
+    <li>
+      <strong>Access &amp; portability.</strong> Your captures arrive on your Mac as
+      plain text files. Your chat history lives in a local SQLite database. Both are
+      readable in any editor and movable anywhere.
+    </li>
+    <li>
+      <strong>Export.</strong> The entire workspace folder is your export. Copy it,
+      zip it, move it.
+    </li>
+    <li>
+      <strong>Correction.</strong> Edit any file directly.
+    </li>
+    <li>
+      <strong>Deletion (Cloud).</strong> You can delete your Keel Cloud account from
+      inside the iOS app (Settings → Account → Delete account), from the desktop app
+      (Settings → Cloud → Delete account), or by following the instructions at
+      <a href="/account/delete">keel-labs.org/account/delete</a>. In-app deletion is
+      immediate; the email-based fallback is processed within 7 days. Account
+      deletion removes your email, device ID, any pending captures, and any push
+      tokens.
+    </li>
+    <li>
+      <strong>Deletion (Local).</strong> Delete your workspace folder. There is no
+      "Keel account" tied to it.
+    </li>
+    <li>
+      <strong>Revoke third-party access.</strong> If you connected a Google account
+      for Calendar or Docs, you can revoke it any time in your Google account
+      settings.
+    </li>
+  </ul>
+
+  <h2>Third parties</h2>
+  <p>Keel relies on a small set of vendors. We share only what's needed for them to do their job.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Vendor</th>
+        <th>Purpose</th>
+        <th>What they see</th>
+        <th>Policy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Supabase</td>
+        <td>Authentication for Keel Cloud</td>
+        <td>Your email; session tokens</td>
+        <td><a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></td>
+      </tr>
+      <tr>
+        <td>Fly.io</td>
+        <td>Hosts the Keel Cloud server and Postgres database</td>
+        <td>Capture text (transiently), request metadata</td>
+        <td><a href="https://fly.io/legal/privacy-policy/" target="_blank" rel="noopener">fly.io/legal/privacy-policy</a></td>
+      </tr>
+      <tr>
+        <td>Resend</td>
+        <td>Delivers magic-link sign-in emails</td>
+        <td>Your email; the magic-link message</td>
+        <td><a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">resend.com/legal/privacy-policy</a></td>
+      </tr>
+      <tr>
+        <td>Apple Push Notification Service</td>
+        <td>Delivers push notifications to your iPhone</td>
+        <td>Push token; notification payload</td>
+        <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>If you use AI features in the desktop app, your chat messages also go to whichever provider you configured:</p>
+  <ul>
+    <li><a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener">Anthropic (Claude)</a></li>
+    <li><a href="https://openai.com/privacy/" target="_blank" rel="noopener">OpenAI</a></li>
+    <li><a href="https://openrouter.ai/privacy" target="_blank" rel="noopener">OpenRouter</a></li>
+    <li>Ollama — runs locally on your machine, no data leaves</li>
+  </ul>
+
+  <h2>Google API Limited Use compliance</h2>
+  <p>
+    Keel's use and transfer to any other app of information received from Google APIs
+    will adhere to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>,
+    including the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes" target="_blank" rel="noopener">Limited Use</a>
+    requirements.
+  </p>
+  <p>In particular, data obtained from Google Calendar or Google Docs is never used:</p>
+  <ul>
+    <li>To train, develop, or improve generalized AI/ML models.</li>
+    <li>For advertising or to build user profiles for advertising.</li>
+    <li>By humans, except for security purposes, to comply with applicable law, or with your explicit consent for support you've requested.</li>
+    <li>For purposes unrelated to providing or improving the user-facing features of Keel.</li>
+  </ul>
+  <p>
+    <strong>Architectural enforcement.</strong> Keel lets you choose which LLM
+    provider processes your chat (Claude, OpenAI, OpenRouter, or local Ollama). To
+    honor the Limited Use restriction, Keel <strong>only allows a Google account to
+    be connected when the active LLM provider is on an allowlist of providers whose
+    API terms disclaim training on submitted data</strong> (Anthropic's Claude API,
+    OpenAI's API, and local Ollama). OpenRouter is not on the allowlist because its
+    terms reserve broader rights, so Keel will refuse to connect Google while
+    OpenRouter is the active provider, and will refuse to switch to OpenRouter while
+    Google is connected. This invariant is enforced in code
+    (<a href="https://github.com/Keel-Labs/keel/blob/main/src/core/googlePolicy.ts" target="_blank" rel="noopener"><code>src/core/googlePolicy.ts</code></a>)
+    and covered by tests.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    Keel is not directed at children under 13. We do not knowingly collect data from
+    children under 13. If you believe a child has signed up for Keel Cloud, email
+    <a href="mailto:support@keel-labs.org">support@keel-labs.org</a> and we will
+    delete the account.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    Keel is early. As the product evolves — particularly Keel Cloud — this policy
+    may need updates. Material changes (new data types collected, new third parties,
+    changes to retention) will be reflected here with an updated "Last updated"
+    date. For Cloud users, we'll also send a notice to your registered email before
+    material changes take effect.
+  </p>
+
+  <h2>Contact</h2>
+  <p>Questions, requests, or concerns about your privacy:</p>
+  <ul>
+    <li><strong>Email:</strong> <a href="mailto:support@keel-labs.org">support@keel-labs.org</a></li>
+    <li><strong>GitHub:</strong> <a href="https://github.com/Keel-Labs/keel/issues" target="_blank" rel="noopener">Keel issues</a></li>
+    <li><strong>Feedback board:</strong> <a href="https://keel.fider.io" target="_blank" rel="noopener">keel.fider.io</a></li>
+  </ul>
+</LegalLayout>
